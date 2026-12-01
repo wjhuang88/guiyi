@@ -21,7 +21,7 @@ Ownership rule:
 First-party AI dependency rule:
 
 - use the published crates.io `talos-runtime` SDK as the default and only direct Talos dependency;
-- the currently approved and integrated SDK line is `0.10.1`;
+- the currently approved and integrated SDK line is `0.11.2` (ENG-032);
 - resolve through committed `Cargo.lock` and treat pre-1.0 Talos minor-version changes as explicit compatibility work;
 - do not commit a Git dependency on Talos `main` or direct dependencies on Talos implementation crates merely for convenience;
 - expose GUIYI's live capabilities as Talos `AgentTool` adapters through the public `RuntimeBuilder` surface.
@@ -355,14 +355,15 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Compatibility/rollback: no serialized migrations; only meta/build scripts and license/docs. Rollback via reviewed immutable action/toolchain changes, never silently reintroducing floating dependency versions. If license or packaging policy requires new product behavior, stop and open an owning Story.
 - Governance was followed: docs-only Ready promotion PR #78 passed complete CI 373 and squash-merged to main before feature PR #79 started. Implementation and tests in PR #79 passed exact-head CI 378 and were squash-merged; no human operator acceptance was required for this maintenance Story.
 
-## Ready — Parallel P1 Talos SDK compatibility maintenance
+## Done — Parallel P1 Talos SDK compatibility maintenance
 
 ### ENG-032 Track published Talos Runtime SDK releases
 
 - Type: GUIYI engine platform maintenance / outer Talos SDK compatibility
 - Priority: P1
-- Status: Ready
-- GitHub: [#85](https://github.com/wjhuang88/guiyi/issues/85) — Open
+- Status: Done
+- GitHub: [#85](https://github.com/wjhuang88/guiyi/issues/85) — closure gated on final exact-head CI and merge of [PR #87](https://github.com/wjhuang88/guiyi/pull/87).
+- Evidence: [ENG-032 validation](../validation/ENG-032.md). Code-head CI 392 and isolated locked-only four-example CI 395 passed; final docs-inclusive CI must pass before this Done entry reaches main.
 - Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
 - Scope: [ENG-032 Ready contract](../validation/ENG-032-READY-CONTRACT.md). Upgrade the exact pin from crates.io `talos-runtime = "=0.10.1"` to published non-yanked `=0.11.2`; keep `default-features = false` and only the outer adapter's direct SDK dependency. Actual Cargo registry-generated lockfile; minimal SDK API migration only.
 - Ownership and direction: GUIYI engine platform / outer Talos adapter compatibility under ADR-0016; user-requested maintenance, not a new product sequence. No provider/planner/session ownership shift.
@@ -411,7 +412,7 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Dependencies: ENG-014 / #52, ENG-012 / #54, ENG-013 / #57, ENG-020 / #59, ENG-021 / #62, ENG-022 / #65, and ENG-023 / #69 (Done).
 - Primary owner: GUIYI engine platform's **outer Talos integration and executable demo**. Talos exclusively owns model/provider, planning, conversation/turn/session, retry and stopping; the tactical toolkit remains the owner of game semantics; GUIYI retains domain execution, security, documents, validation, build, preview, and persistence.
 - North-star contribution: a real Talos Runtime session with an operator-provided real model discovers live GUIYI Tools, inspects documents, consumes authentic structured Stage diagnostics, chooses a semantic dry-run/apply repair, validates, strictly builds Stage+Encounter+Dialogue, headlessly previews the built Stage artifact, and leaves a reviewable transaction/audit packet. A scripted Tool tape or mock driver does not constitute product proof.
-- Baseline: `GuiyiTalosAdapter` already registers live schema-bearing Commands/Queries with `talos-runtime = =0.10.1` (`default-features = false`); ENG-023 added bounded intent repair. Existing `guiyi-engine-cli validate/compile` and `guiyi-engine-preview` are headless executables, but project validation/build/preview are not currently separately Talos-callable through the live AgentHost Tool catalog.
+- Baseline: `GuiyiTalosAdapter` already registers live schema-bearing Commands/Queries with the published `talos-runtime` SDK (original ENG-030 baseline 0.10.1; ENG-032 verifies 0.11.2 in isolation; `default-features = false`); ENG-023 added bounded intent repair. Existing `guiyi-engine-cli validate/compile` and `guiyi-engine-preview` are headless executables, but project validation/build/preview are not currently separately Talos-callable through the live AgentHost Tool catalog.
 - Capability-gap scope: minimal **demo-scoped, schema-bearing operational Talos Tools** may bridge project validation, strict build, and preview to existing GUIYI validator/`BuildPipeline`/`StageRuntimeManager` APIs. They must share the authoritative project/persistence view, explicitly enforce `RunValidation`/`RunBuild`/`RunPreview` and project working-set permissions, and return structured errors. They are an interim *documented* gap rather than a second permanent catalog, authoring truth, persistence path, or generic Tool kind; stable platform-wide Tools require separate change-control.
 - Provider contract: accept an operator-injected real `Arc<dyn talos_runtime::LanguageModel>` using the published RuntimeBuilder surface. No GUIYI model client, provider selection/credential store, prompt planner/retry framework, direct `talos-provider` dependency, or second Agent loop. The actual model chooses Tools in response to schemas and structured results.
 - Acceptance: real Talos events and result-aware tool decisions (not a hard-coded tape); Stage/Encounter/Dialogue authored by existing typed Commands; `STAGE_NO_SPAWN_POINT` or another real diagnostic observed **before** a dry-run/apply `tactical.make_stage_playable` repair; explicit Talos-requested validation, three-artifact strict build, preview of that build's Stage artifact; security/working-set/rejection continuation; restart-safe documents/references; redacted transaction/audit and derived review packet. See Issue #72 for complete scenarios.

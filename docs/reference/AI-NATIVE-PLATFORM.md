@@ -63,7 +63,7 @@ Commands / Queries / Validation / Build / Preview
 
 ENG-014 adapts each relevant live GUIYI Tool descriptor into an individual Talos `AgentTool`, preserving Tool identity and machine-readable schema. The adapter translates Talos Tool invocation into the normal GUIYI `AgentHost::execute` boundary and translates GUIYI results, diagnostics, and transaction evidence back to Talos.
 
-The current approved SDK line is `talos-runtime 0.10.1` from crates.io, pinned through the committed `Cargo.lock`, with `default-features = false` and no optional Talos features enabled. `integrations/talos_runtime` is the only GUIYI package allowed to declare the direct Talos dependency. Direct dependencies on `talos-agent`, `talos-core`, `talos-session`, `talos-permission`, or other Talos implementation crates remain prohibited without explicit Story/ADR approval.
+The current approved SDK line is `talos-runtime 0.11.2` from crates.io, pinned through the committed `Cargo.lock`, with `default-features = false` and no optional Talos features enabled. `integrations/talos_runtime` is the only GUIYI package allowed to declare the direct Talos dependency. Direct dependencies on `talos-agent`, `talos-core`, `talos-session`, `talos-permission`, or other Talos implementation crates remain prohibited without explicit Story/ADR approval.
 
 Because Talos is pre-1.0, minor-version upgrades are explicit compatibility work. Re-check the public facade, re-exports, Tool contract, typed events, permission behavior, feature requirements, and lockfile resolution before changing the approved line.
 
