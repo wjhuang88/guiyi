@@ -29,7 +29,7 @@ version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
 dependencies = [
- "libc 0.2.191",
+ "libc",
 ]
 
 [[package]]
@@ -370,7 +370,7 @@ checksum = "877bf67ac8e52449eb2f9e98a344ea163beb70dd1f9eebe3cc5357dcfeaee4df"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
- "libc 0.2.191",
+ "libc",
  "shlex",
 ]
 
@@ -495,7 +495,7 @@ version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
 dependencies = [
- "libc 0.2.191",
+ "libc",
 ]
 
 [[package]]
@@ -504,7 +504,7 @@ version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
 dependencies = [
- "libc 0.2.191",
+ "libc",
 ]
 
 [[package]]
@@ -643,7 +643,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19f258c08e590f90dcaf9904d25ba142ee2980c3aaeac4bb45f1452b1a407c2a"
 dependencies = [
  "cranelift-codegen",
- "libc 0.2.191",
+ "libc",
  "target-lexicon",
 ]
 
@@ -818,7 +818,7 @@ version = "0.3.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
- "libc 0.2.191",
+ "libc",
  "windows-sys 0.61.2",
 ]
 
@@ -996,7 +996,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
 dependencies = [
  "cfg-if",
- "libc 0.2.191",
+ "libc",
  "r-efi",
 ]
 
@@ -1293,7 +1293,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
 dependencies = [
  "equivalent",
- "foldhash",
 ]
 
 [[package]]
@@ -1544,7 +1543,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
 dependencies = [
  "getrandom",
- "libc 0.2.191",
+ "libc",
 ]
 
 [[package]]
@@ -1571,12 +1570,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
-name = "libc"
-version = "1.0.0-alpha.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecfc42efee5fa7862fa4badf58bd49e673ada5589598c19152669bc7433fca84"
-
-[[package]]
 name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1584,9 +1577,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.38.2"
+version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1d20bef17f513b9b3004532233187769cd072d790971f4e4da0e346eb6401e8"
+checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
 dependencies = [
  "cc",
  "pkg-config",
@@ -1650,7 +1643,7 @@ version = "1.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1788edb87fdc09c7e26304471e2f5be8cdefb1b6930d6e3985fc02ff53bf86ee"
 dependencies = [
- "libc 0.2.191",
+ "libc",
  "wasi",
  "windows-sys 0.61.2",
 ]
@@ -1871,19 +1864,18 @@ dependencies = [
 
 [[package]]
 name = "rsqlite-vfs"
-version = "0.1.1"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
 dependencies = [
- "hashbrown 0.16.1",
  "thiserror",
 ]
 
 [[package]]
 name = "rusqlite"
-version = "0.40.2"
+version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23f2a97da3e3873c73cb2a2e71b35c40ff95e0b1eefa8d72d8499a6928c3b5b3"
+checksum = "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba"
 dependencies = [
  "bitflags",
  "fallible-iterator",
@@ -1923,7 +1915,7 @@ checksum = "891efababe418670775f199f0d233d84843c227a0949a883ce15b37c78d6629d"
 dependencies = [
  "bitflags",
  "errno",
- "libc 0.2.191",
+ "libc",
  "linux-raw-sys",
  "windows-sys 0.61.2",
 ]
@@ -2093,7 +2085,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c4db69cba1110affc0e9f7bcd48bbf87b3f4fc7c61fc9155afd4c469eb3d6c1b"
 dependencies = [
  "errno",
- "libc 0.2.191",
+ "libc",
 ]
 
 [[package]]
@@ -2131,14 +2123,12 @@ dependencies = [
 
 [[package]]
 name = "sqlite-wasm-rs"
-version = "0.5.5"
+version = "0.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+checksum = "a6cd504cecbfe7eef649988840f9a6cb768d11085efec138f8e99f160632d867"
 dependencies = [
  "cc",
- "js-sys",
  "rsqlite-vfs",
- "wasm-bindgen",
 ]
 
 [[package]]
@@ -2240,9 +2230,9 @@ dependencies = [
 
 [[package]]
 name = "talos-agent"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "555732f3f8aa93fdfa0dd55e6679d504e692649193bc047b79f33320239f18f8"
+checksum = "e9e0df129f3f2ca4b67d12c0f4f796aed8356f0eb0cdcb2a4f353ebad7b3fe0d"
 dependencies = [
  "async-trait",
  "cap-fs-ext",
@@ -2268,9 +2258,9 @@ dependencies = [
 
 [[package]]
 name = "talos-core"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27e890dd172e6d2eac9a3a2629e803eca4d5d800a5c272803360c0b739ef41d9"
+checksum = "de16486d602027e2d75920522793c399105f2e954f8a71eeebb806db89101479"
 dependencies = [
  "async-trait",
  "schemars",
@@ -2283,9 +2273,9 @@ dependencies = [
 
 [[package]]
 name = "talos-memory"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f5a5a82c2834d58d92a222139256b8f5fa970e56fbdb21afa6294d5633855fe"
+checksum = "03acb3bec399a7e4d141ccd978ae4c231376937f14b8c9aeae13427ddd36d8cd"
 dependencies = [
  "chrono",
  "hex",
@@ -2301,9 +2291,9 @@ dependencies = [
 
 [[package]]
 name = "talos-permission"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "150d7aa881c2e12ba84b8117141103e26c911960626e99e1c4d3cca7a44117f0"
+checksum = "26006fa2000c3e173efed265e79ee1eaeb73fdb2593aec02850722251569525b"
 dependencies = [
  "glob",
  "schemars",
@@ -2318,9 +2308,9 @@ dependencies = [
 
 [[package]]
 name = "talos-plugin"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d6885d153da7080044113b988ef99e6ffc397309e31be4e92afe73f5dbd64e3"
+checksum = "d8b3a1391726d7f039fb5877dd2c4903d76fee3e68d4c36e1547ddf926c8fab2"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -2338,12 +2328,15 @@ dependencies = [
 
 [[package]]
 name = "talos-runtime"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef8e2fd97b8a3ed98985b00b296dd63d6d2924886dc88007ee95bf6deef8edd8"
+checksum = "5a6c2637b442ed52e790e3ed4e28ef580ec6b40d870545b68958ff333fa12130"
 dependencies = [
  "async-trait",
+ "cap-fs-ext",
+ "cap-std",
  "serde_json",
+ "sha2 0.11.1",
  "talos-agent",
  "talos-core",
  "talos-permission",
@@ -2353,16 +2346,19 @@ dependencies = [
  "talos-skill",
  "thiserror",
  "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]
 name = "talos-sandbox"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09f366455a219fcd0ebf03b4a0f8b3ac0015ad6b6d82de878441941fd4b8fdd3"
+checksum = "e1bfca5891f6f50aa6aa6da9278c033e391bb6f44a3a00875976a80b35fc2c49"
 dependencies = [
  "async-trait",
- "libc 1.0.0-alpha.5",
+ "libc",
  "talos-core",
  "tempfile",
  "thiserror",
@@ -2371,13 +2367,14 @@ dependencies = [
 
 [[package]]
 name = "talos-session"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5cc9f9a72e9118bb194da0a0840b1459da6e1ec5b1c7bf22c829ae5a3725dbf7"
+checksum = "a73966846fdf41061f8d37db8346df14dab908ba6a1ab5d497c848786d45fd9b"
 dependencies = [
  "async-trait",
  "chrono",
  "hex",
+ "libc",
  "rusqlite",
  "schemars",
  "serde",
@@ -2386,14 +2383,15 @@ dependencies = [
  "talos-core",
  "thiserror",
  "uuid",
+ "windows-sys 0.61.2",
  "zstd",
 ]
 
 [[package]]
 name = "talos-skill"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "909b9694fc5db6bb8da93d238f1abe37bf6d7cfbfb879dab8ddd387ab8478063"
+checksum = "4b96ffdbb22f364d457a15374a401830e0277d98d69c8b08017745596ed5bc28"
 dependencies = [
  "pulldown-cmark",
  "serde",
@@ -2404,9 +2402,9 @@ dependencies = [
 
 [[package]]
 name = "talos-text"
-version = "0.10.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d53bbfcd94619f7eb700127ccda7bbc8f78d790aba6cd990eab261723950416d"
+checksum = "aa4dd86c7cb1681ff2f7c679b6336a6deb6b7b4c1b5be7e99876dd0cc312c2f3"
 dependencies = [
  "serde",
  "serde_json",
@@ -2478,7 +2476,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a0c168a474b95bfecfe908a65d4bdffc523144b649a74c09c286afb35d53e0bc"
 dependencies = [
  "bytes",
- "libc 0.2.191",
+ "libc",
  "mio",
  "pin-project-lite",
  "signal-hook-registry",
@@ -2506,6 +2504,7 @@ dependencies = [
  "bytes",
  "futures-core",
  "futures-sink",
+ "futures-util",
  "pin-project-lite",
  "tokio",
 ]
@@ -2815,7 +2814,7 @@ dependencies = [
  "bumpalo",
  "cc",
  "futures",
- "libc 0.2.191",
+ "libc",
  "log",
  "mach2",
  "memfd",
@@ -2923,7 +2922,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b54c8c5b02ea985149a90f917e1761af99734c6c27e6d7fdd5b6f69fc1db3950"
 dependencies = [
  "cc",
- "libc 0.2.191",
+ "libc",
  "rustix",
  "wasmtime-environ",
  "wasmtime-internal-versioned-export-macros",
@@ -2946,7 +2945,7 @@ version = "48.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1b781a27e8958fd07fd3135c0be216f77301efecd15cbf4f14ff210cdad5f169"
 dependencies = [
- "libc 0.2.191",
+ "libc",
  "wasmtime-internal-core",
  "windows-sys 0.61.2",
 ]
