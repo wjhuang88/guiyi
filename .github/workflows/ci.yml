@@ -22,13 +22,6 @@ jobs:
           toolchain: '1.99.1'
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2 / 2.9.3
-      # ENG-032 temporary candidate resolution; remove before merge.
-      - name: Resolve published Talos SDK and emit exact Cargo-generated lockfile
-        run: |
-          cargo update -p talos-runtime --precise 0.11.2
-          echo 'ENG032_CARGO_LOCK_BEGIN'
-          cat Cargo.lock
-          echo 'ENG032_CARGO_LOCK_END'
       - run: cargo metadata --locked --format-version 1
       - run: cargo fmt --all -- --check
       - run: cargo check --workspace --all-features --locked
