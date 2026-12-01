@@ -355,6 +355,21 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Compatibility/rollback: no serialized migrations; only meta/build scripts and license/docs. Rollback via reviewed immutable action/toolchain changes, never silently reintroducing floating dependency versions. If license or packaging policy requires new product behavior, stop and open an owning Story.
 - Governance was followed: docs-only Ready promotion PR #78 passed complete CI 373 and squash-merged to main before feature PR #79 started. Implementation and tests in PR #79 passed exact-head CI 378 and were squash-merged; no human operator acceptance was required for this maintenance Story.
 
+## Ready — Parallel P1 Talos SDK compatibility maintenance
+
+### ENG-032 Track published Talos Runtime SDK releases
+
+- Type: GUIYI engine platform maintenance / outer Talos SDK compatibility
+- Priority: P1
+- Status: Ready
+- GitHub: [#85](https://github.com/wjhuang88/guiyi/issues/85) — Open
+- Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
+- Scope: [ENG-032 Ready contract](../validation/ENG-032-READY-CONTRACT.md). Upgrade the exact pin from crates.io `talos-runtime = "=0.10.1"` to published non-yanked `=0.11.2`; keep `default-features = false` and only the outer adapter's direct SDK dependency. Actual Cargo registry-generated lockfile; minimal SDK API migration only.
+- Ownership and direction: GUIYI engine platform / outer Talos adapter compatibility under ADR-0016; user-requested maintenance, not a new product sequence. No provider/planner/session ownership shift.
+- Acceptance: verify published registry release, Rust compatibility and dependency closure; adapter integration/security/transaction/persistence/structured rejection regressions, full exact-head pinned/locked workspace CI; isolated ENG-030 integration and retest against updated baseline without claiming genuine model acceptance. Keep ENG-031 Bevy upgrade separate; serialize merges and repeat CI on final combined baseline. No merge until compatibility evidence is complete.
+- Non-goals: Git/path dependencies, additional direct Talos implementation crates, optional SDK features, provider selection, Rust or Bevy upgrades, new content or Tool semantics, auto-merge of pre-1.0 breaking releases.
+- Compatibility/rollback: revert SDK requirement, Cargo-generated lockfile and any necessary adapter adjustments together. Update current SDK-version documentation only after verified upgrade; historical evidence remains unchanged. Future reviewed weekly crates.io release follow-up through existing Cargo Dependabot.
+
 ## Ready — Parallel P1 Bevy compatibility maintenance
 
 ### ENG-031 Coordinate stable Bevy upgrade and follow upstream versions
