@@ -355,6 +355,21 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Compatibility/rollback: no serialized migrations; only meta/build scripts and license/docs. Rollback via reviewed immutable action/toolchain changes, never silently reintroducing floating dependency versions. If license or packaging policy requires new product behavior, stop and open an owning Story.
 - Governance was followed: docs-only Ready promotion PR #78 passed complete CI 373 and squash-merged to main before feature PR #79 started. Implementation and tests in PR #79 passed exact-head CI 378 and were squash-merged; no human operator acceptance was required for this maintenance Story.
 
+## Ready — Parallel P1 Bevy compatibility maintenance
+
+### ENG-031 Coordinate stable Bevy upgrade and follow upstream versions
+
+- Type: GUIYI engine platform maintenance / Bevy compatibility
+- Priority: P1
+- Status: Ready
+- GitHub: [#83](https://github.com/wjhuang88/guiyi/issues/83) — Open
+- Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
+- Scope: [ENG-031 Ready contract](../validation/ENG-031-READY-CONTRACT.md). Upgrade `bevy_app` and `bevy_ecs` from locked 0.19.1 to stable 0.20.1 together, use Cargo-generated lockfile, preserve feature flags and headless semantics, group future Bevy-family Dependabot updates.
+- Ownership and direction: GUIYI engine platform runtime compatibility; user-requested parallel maintenance, not a new primary product sequence.
+- Acceptance: upstream migration guide; no mixed 0.19/0.20 Bevy families or unrelated dependency upgrades; complete pinned/locked CI, runtime lifecycle/artifact-integrity and Preview regression proof; explicit integration and retest of ENG-030 against updated baseline without claiming real-model acceptance. Separate upgrade branch and no merge until compatibility evidence is complete.
+- Non-goals: Rust or Talos SDK upgrades, visual renderer, new product features or domain/protocol/schema changes; no auto-merge of breaking pre-1.0 minor updates.
+- Compatibility/rollback: review minimal API changes; revert dependency requirements, generated lockfile and related adjustments together. No content/save migration authorized.
+
 ## Ready — Parallel P2 architecture evidence
 
 ### ENG-028 Expand ten priority ADRs into implementation-grade guidance
