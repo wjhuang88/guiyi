@@ -174,7 +174,7 @@ impl ApprovalHandler for ApproveOnce {
 }
 
 fn capture_tool_result(results: &mut BTreeMap<String, MessageToolResult>, event: AgentEvent) {
-    if let AgentEvent::ToolResult { result } = event {
+    if let AgentEvent::ToolResult { result, .. } = event {
         results.insert(result.tool_use_id.clone(), result);
     }
 }
