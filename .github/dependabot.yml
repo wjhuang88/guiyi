@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Keep Bevy-family updates coordinated; pre-1.0 minor upgrades require review.
+    groups:
+      bevy-family:
+        patterns:
+          - "bevy"
+          - "bevy_*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
