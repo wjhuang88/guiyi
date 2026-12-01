@@ -31,6 +31,7 @@ jobs:
       - run: cargo run -p guiyi-example-minimal-project --locked
       - run: cargo run -p guiyi-example-tactical-demo --locked
       - run: cargo run -p guiyi-example-mock-agent-workflow --locked
+      - run: cargo run -p guiyi-example-talos-playable-slice --locked
 
   repository-gates:
     runs-on: ubuntu-latest
