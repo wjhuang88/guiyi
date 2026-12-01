@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- ENG-032: upgrade the published Talos Runtime SDK to exact 0.11.2, retaining the outer adapter boundary and disabled default features. Verify locked workspace and isolated ENG-030 fixture compatibility; genuine-model acceptance remains separate.
+
 ## [0.1.0-alpha.1] - 2026-07-28
 
 ### Added
