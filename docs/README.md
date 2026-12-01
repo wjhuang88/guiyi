@@ -21,6 +21,7 @@
 - [Product direction governance](sop/DIRECTION-GOVERNANCE.md)
 - [Iteration 003 direction-convergence plan](iterations/iteration-003/PLAN.md)
 - [ENG-029 validation](validation/ENG-029.md)
+- [ENG-032 Talos SDK compatibility validation](validation/ENG-032.md)
 
 ## Delivery and validation
 
