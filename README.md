@@ -1,84 +1,86 @@
 # GUIYI Engine
 
-GUIYI Engine is an AI-native, headless-first game development infrastructure built on Bevy. Its first domain toolkit targets tactical RPGs with staged exploration, encounters, dialogue, triggers, and data-driven content.
+English · [简体中文](README.zh-CN.md)
 
-The primary first-party AI client is **Talos**, using the published `talos-runtime` Rust SDK. GUIYI does not implement a competing generic agent framework: Talos owns model/provider, conversation, planning, context, memory and generic Agent-loop behavior, while GUIYI owns game-world semantics, typed Tools, transactions, diagnostics, validation, build, preview and Bevy runtime behavior.
+GUIYI is a Bevy-based toolkit for building and checking game content from the command line. Its tactical RPG tools let you define hex-grid stages, spawn points, encounters and dialogue. You can catch broken references before a build and load a compiled stage into Bevy ECS without launching a game window.
 
-Human-facing tools and direct machine clients consume the same GUIYI command/query execution surface rather than a separate source of truth.
+**Alpha** · The quickstart runs locally from source. You need neither an AI account nor a graphics display. Preview reports what loaded into the world. It does not render a map or start a playable battle.
 
-## Design principles
+## Load your first stage
 
-- **AI-first:** every core capability is discoverable and callable without a GUI.
-- **Talos-first integration:** first-party AI uses the published `talos-runtime` SDK at an outer adapter boundary.
-- **Typed changes:** content mutations use registered commands, never ad-hoc file edits.
-- **Transactional:** changes support dry-run, diff, commit, audit, and rollback.
-- **Headless-first:** validation, compilation, preview, and tests run without a window.
-- **Layered:** Talos integration, engine core, genre toolkit, and game-specific extensions have strict dependency direction.
-- **Document → Artifact → Runtime:** authoring data, compiled output, and ECS instances are separate.
-- **No game-specific concepts in core:** the wuxia repository informed requirements but is not a dependency.
+Install [Rust via rustup](https://rustup.rs/) and open a terminal at the root of this repository. The [toolchain file](rust-toolchain.toml) selects Rust 1.99.1. Allow network access for the first build to download the toolchain and the dependencies pinned in `Cargo.lock`.
 
-## First-party AI boundary
+### 1. Create a project
 
-```text
-Talos / talos-runtime
-        ↓
-GUIYI Talos adapter
-        ↓
-GUIYI Tool catalog + execution boundary
-        ↓
-Queries / Commands / Transactions / Diagnostics
-        ↓
-Validation / Build / Preview / Artifacts
-        ↓
-Bevy ECS
-```
-
-The near-term product proof is a real Talos session that can discover GUIYI capabilities, edit a tactical-RPG project, repair structured diagnostics, validate, build, preview, and leave a reviewable transaction trail.
-
-## Workspace map
-
-- `crates/engine_*`: reusable engine infrastructure.
-- `toolkits/tactical_rpg/*`: tactical RPG domain types, runtime decoration, Tools, and validation.
-- `examples/*`: standalone consumption and agent workflow examples.
-- `docs/`: architecture, ADRs, roadmap, SOP, API and protocol reference.
-- `scripts/`: architecture and documentation gates.
-
-## First commands
-
-The committed `Cargo.lock` and `rust-toolchain.toml` pin the dependency graph and Rust `1.99.1`. Allow the initial crates.io fetch; locked resolution is not a promise of offline availability.
+Choose a new or empty directory for `my-game`. Keep running commands from the repository root.
 
 ```bash
-cargo run --locked -p guiyi-engine-cli -- init --path ./my-game --name "My Game"
-cargo run --locked -p guiyi-engine-cli -- doctor --project ./my-game
+cargo run --locked -p guiyi-engine-cli -- init --path my-game --name "My Game"
+cargo run --locked -p guiyi-engine-cli -- doctor --project my-game --json
+```
+
+Look for `"ok": true` in the doctor report. The project manifest, `my-game/engine-project.json`, lists the documents to load. The first one, `content/stages/demo.stage.json`, defines an 8 × 8 hex grid with a player spawn at `(1, 1)`.
+
+### 2. Validate and compile
+
+```bash
+cargo run --locked -p guiyi-engine-cli -- validate --project my-game --json
+cargo run --locked -p guiyi-engine-cli -- compile --project my-game --out artifacts --json
+```
+
+Validation checks the content and its references. Continue when `ok` is true. The output path is relative to the project, so the compiled stage lands in `my-game/artifacts/`. Keep your source documents in `content/`. Recompile after edits to refresh the artifacts.
+
+### 3. Preview the compiled stage
+
+```bash
+cargo run --locked -p guiyi-engine-preview -- --artifact my-game/artifacts/stage.demo.artifact.json --json
+```
+
+Look for **`"status": "ready"`**. The `stage_instance` field identifies the loaded stage and `entity_count` tells you how many entities are in the world. The preview exits after printing the report.
+
+The starter project produces this report on its first load.
+
+```json
+{
+  "artifact": "artifact.stage.demo",
+  "entity_count": 4,
+  "stage_instance": "stage-instance-00000001",
+  "status": "ready"
+}
+```
+
+## Automate content changes
+
+Scripts and AI clients can use the same commands and queries. List the available tools and their input schemas, then ask the Workbench to list the documents in your project. The pipe examples use Bash or Zsh.
+
+```bash
 cargo run --locked -p guiyi-engine-cli -- capabilities --json
-cargo run --locked -p guiyi-engine-cli -- validate --project ./my-game
-cargo run --locked -p guiyi-engine-cli -- compile --project ./my-game --out ./my-game/artifacts
-cargo run --locked -p guiyi-engine-preview -- --artifact ./my-game/artifacts/stage.demo.artifact.json
+printf '%s\n' '{"id":"1","tool":"project.documents.list","input":{},"dry_run":false}' |
+  cargo run --locked -p guiyi-engine-editor --bin guiyi-engine-workbench -- --project my-game --read-only
 ```
 
-Run the direct machine-facing Workbench:
+Workbench reads one JSON call per line and writes one JSON result per call. Check each result's `status`. A rejected call can be followed by a successful one in the same process.
+
+**Try a write on the new project.** The [four calls in this example](protocol_examples/create_stage.jsonl) first simulate creating `stage.ai`, then save it, add a player spawn and validate the stage. Run this once per fresh project. To inspect only the proposed change, pipe just the first line into Workbench.
 
 ```bash
-cargo run --locked -p guiyi-engine-workbench -- --project ./my-game
+cargo run --locked -p guiyi-engine-editor --bin guiyi-engine-workbench -- --project my-game < protocol_examples/create_stage.jsonl
 ```
 
-It accepts newline-delimited JSON Tool calls on stdin and returns structured Tool results on stdout. This direct client remains useful for tests and automation; ENG-014 adds the first-party Talos runtime adapter over the same GUIYI capability boundary.
+Repeat steps 2 and 3 with `stage.ai.artifact.json` as the preview file. For an AI integration, the [Talos adapter](integrations/talos_runtime) connects the tool catalog to Talos, which manages the model and conversation. See [session permissions and action limits](docs/reference/AGENT-SESSIONS.md) before granting write access.
 
-## Quality gates
+## Troubleshooting
 
-```bash
-cargo metadata --locked --format-version 1 >/dev/null
-cargo fmt --all -- --check
-cargo check --workspace --all-features --locked
-cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
-cargo test --workspace --all-features --locked
-cargo doc --workspace --no-deps --locked
-python3 scripts/check_architecture.py
-python3 scripts/check_docs.py
-python3 scripts/validate_repository.py
-python3 scripts/static_rust_check.py
-python3 scripts/check_reproducibility.py --self-test
-python3 scripts/check_reproducibility.py
-```
+| Symptom | What to check |
+| --- | --- |
+| `init` reports a nonempty directory | Use a fresh path. For an existing project, start with `doctor` and point `--project` at the folder containing `engine-project.json`. |
+| Compilation refuses the project | Run `validate --json` with the same `--project`. Use the diagnostic codes and document IDs to locate errors, then validate again. |
+| Preview fails or shows old content | Check the last compile succeeded and pass its Stage `.artifact.json` file to `--artifact`. For a load failure, inspect `error.code` and `error.details`. |
 
-See [the documentation index](docs/README.md), [the product backlog](docs/backlog/PRODUCT-BACKLOG.md), and [ADR-0016](docs/decisions/ADR-0016-TALOS-AGENT-RUNTIME.md).
+## Explore further
+
+- **Game content** · [Sample project](sample_projects/agent_tactical_demo) · [Stages](docs/reference/STAGE-MODEL.md) · [Encounters](docs/reference/ENCOUNTER-MODEL.md) · [Dialogue](docs/reference/DIALOGUE-MODEL.md)
+- **Integration** · [Command and query protocol](docs/reference/COMMAND-QUERY-PROTOCOL.md) · [Runtime artifacts](docs/reference/RUNTIME-ARTIFACT-CONTRACT.md) · [Rust examples](examples)
+- **Project** · [Documentation](docs/README.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Licensed under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your option.
