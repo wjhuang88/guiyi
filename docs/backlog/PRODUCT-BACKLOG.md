@@ -362,8 +362,8 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Type: GUIYI engine platform maintenance / outer Talos SDK compatibility
 - Priority: P1
 - Status: Done
-- GitHub: [#85](https://github.com/wjhuang88/guiyi/issues/85) — closure gated on final exact-head CI and merge of [PR #87](https://github.com/wjhuang88/guiyi/pull/87).
-- Evidence: [ENG-032 validation](../validation/ENG-032.md). Code-head CI 392 and isolated locked-only four-example CI 395 passed; final docs-inclusive CI must pass before this Done entry reaches main.
+- GitHub: [#85](https://github.com/wjhuang88/guiyi/issues/85) — Closed; [PR #87](https://github.com/wjhuang88/guiyi/pull/87) merged as `9a1a62c08f0c7a74935564352386202874862aed`.
+- Evidence: [ENG-032 validation](../validation/ENG-032.md). Code-head CI 392, isolated locked-only four-example CI 395 and [final exact-head CI 398](https://github.com/wjhuang88/guiyi/actions/runs/46667055474) passed before merge.
 - Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
 - Scope: [ENG-032 Ready contract](../validation/ENG-032-READY-CONTRACT.md). Upgrade the exact pin from crates.io `talos-runtime = "=0.10.1"` to published non-yanked `=0.11.2`; keep `default-features = false` and only the outer adapter's direct SDK dependency. Actual Cargo registry-generated lockfile; minimal SDK API migration only.
 - Ownership and direction: GUIYI engine platform / outer Talos adapter compatibility under ADR-0016; user-requested maintenance, not a new product sequence. No provider/planner/session ownership shift.
@@ -371,14 +371,15 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Non-goals: Git/path dependencies, additional direct Talos implementation crates, optional SDK features, provider selection, Rust or Bevy upgrades, new content or Tool semantics, auto-merge of pre-1.0 breaking releases.
 - Compatibility/rollback: revert SDK requirement, Cargo-generated lockfile and any necessary adapter adjustments together. Update current SDK-version documentation only after verified upgrade; historical evidence remains unchanged. Future reviewed weekly crates.io release follow-up through existing Cargo Dependabot.
 
-## Ready — Parallel P1 Bevy compatibility maintenance
+## Done — Parallel P1 Bevy compatibility maintenance
 
 ### ENG-031 Coordinate stable Bevy upgrade and follow upstream versions
 
 - Type: GUIYI engine platform maintenance / Bevy compatibility
 - Priority: P1
-- Status: Ready
-- GitHub: [#83](https://github.com/wjhuang88/guiyi/issues/83) — Open
+- Status: Done
+- GitHub: [#83](https://github.com/wjhuang88/guiyi/issues/83) — closure gated on final exact-head CI and merge of [PR #89](https://github.com/wjhuang88/guiyi/pull/89).
+- Evidence: [ENG-031 validation](../validation/ENG-031.md). Clean locked CI 402 and isolated combined four-example CI 403 passed; final docs-inclusive CI must pass before this Done entry reaches main.
 - Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
 - Scope: [ENG-031 Ready contract](../validation/ENG-031-READY-CONTRACT.md). Upgrade `bevy_app` and `bevy_ecs` from locked 0.19.1 to stable 0.20.1 together, use Cargo-generated lockfile, preserve feature flags and headless semantics, group future Bevy-family Dependabot updates.
 - Ownership and direction: GUIYI engine platform runtime compatibility; user-requested parallel maintenance, not a new primary product sequence.
