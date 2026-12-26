@@ -2236,9 +2236,9 @@ dependencies = [
 
 [[package]]
 name = "talos-agent"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9e0df129f3f2ca4b67d12c0f4f796aed8356f0eb0cdcb2a4f353ebad7b3fe0d"
+checksum = "21830b5bc1b2ce931c23ae0e54f54db76a931a917077ead04f701270d4248dcc"
 dependencies = [
  "async-trait",
  "cap-fs-ext",
@@ -2264,9 +2264,9 @@ dependencies = [
 
 [[package]]
 name = "talos-core"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "de16486d602027e2d75920522793c399105f2e954f8a71eeebb806db89101479"
+checksum = "d3c6d95f573e43a884e470e2e754959835b9a9d03564e22c1b1be497941529c1"
 dependencies = [
  "async-trait",
  "schemars",
@@ -2279,9 +2279,9 @@ dependencies = [
 
 [[package]]
 name = "talos-memory"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03acb3bec399a7e4d141ccd978ae4c231376937f14b8c9aeae13427ddd36d8cd"
+checksum = "2d65b028c05c9088b28d4db31c9f2eca5208132d4891fc9d7facb9192f74efae"
 dependencies = [
  "chrono",
  "hex",
@@ -2297,9 +2297,9 @@ dependencies = [
 
 [[package]]
 name = "talos-permission"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26006fa2000c3e173efed265e79ee1eaeb73fdb2593aec02850722251569525b"
+checksum = "e22e36811a93937d6bfd235d8d1411a0ac3607b4f31a44c900aa9ad6da2a854e"
 dependencies = [
  "glob",
  "schemars",
@@ -2314,9 +2314,9 @@ dependencies = [
 
 [[package]]
 name = "talos-plugin"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8b3a1391726d7f039fb5877dd2c4903d76fee3e68d4c36e1547ddf926c8fab2"
+checksum = "97bd8b34491b2535be40b7bd43852e9999bc909b0f0438cf885e270004d2be3f"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -2334,9 +2334,9 @@ dependencies = [
 
 [[package]]
 name = "talos-runtime"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a6c2637b442ed52e790e3ed4e28ef580ec6b40d870545b68958ff333fa12130"
+checksum = "c5f64e3d717188582e9378b2a8197af7850f474eeec4939a26a8d4cfcc2450ad"
 dependencies = [
  "async-trait",
  "cap-fs-ext",
@@ -2359,9 +2359,9 @@ dependencies = [
 
 [[package]]
 name = "talos-sandbox"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1bfca5891f6f50aa6aa6da9278c033e391bb6f44a3a00875976a80b35fc2c49"
+checksum = "976329aa1aac9a3398ac1b6dc4d9d8cae98806dc6a3d9d66bcdcb9dccdb207f8"
 dependencies = [
  "async-trait",
  "libc",
@@ -2373,9 +2373,9 @@ dependencies = [
 
 [[package]]
 name = "talos-session"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a73966846fdf41061f8d37db8346df14dab908ba6a1ab5d497c848786d45fd9b"
+checksum = "4e5b8bd23c50748eb78c56552764ef5a984fe8863b62242feacd50b907b83738"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2395,9 +2395,9 @@ dependencies = [
 
 [[package]]
 name = "talos-skill"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b96ffdbb22f364d457a15374a401830e0277d98d69c8b08017745596ed5bc28"
+checksum = "a3ca4cbca86fd501f49eb5291a76b0f3e9843cb1154280f2169fcf21132eb517"
 dependencies = [
  "pulldown-cmark",
  "serde",
@@ -2408,9 +2408,9 @@ dependencies = [
 
 [[package]]
 name = "talos-text"
-version = "0.11.2"
+version = "0.11.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa4dd86c7cb1681ff2f7c679b6336a6deb6b7b4c1b5be7e99876dd0cc312c2f3"
+checksum = "ac727f6897ff704a2659c3538c9e5015549a168b0cc6df9cab1f37d5e008300a"
 dependencies = [
  "serde",
  "serde_json",
