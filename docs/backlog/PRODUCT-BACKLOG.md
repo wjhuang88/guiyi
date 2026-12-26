@@ -378,8 +378,8 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - Type: GUIYI engine platform maintenance / Bevy compatibility
 - Priority: P1
 - Status: Done
-- GitHub: [#83](https://github.com/wjhuang88/guiyi/issues/83) — closure gated on final exact-head CI and merge of [PR #89](https://github.com/wjhuang88/guiyi/pull/89).
-- Evidence: [ENG-031 validation](../validation/ENG-031.md). Clean locked CI 402 and isolated combined four-example CI 403 passed; final docs-inclusive CI must pass before this Done entry reaches main.
+- GitHub: [#83](https://github.com/wjhuang88/guiyi/issues/83) — Closed; [PR #89](https://github.com/wjhuang88/guiyi/pull/89) merged as `b537d1466e4b9c8641a72ce9724e04dc67913c56`.
+- Evidence: [ENG-031 validation](../validation/ENG-031.md). Clean locked CI 402, isolated combined four-example CI 403 and [final exact-head CI 406](https://github.com/wjhuang88/guiyi/actions/runs/51912678327) passed before merge.
 - Authorization: implementation begins only after the docs-only Ready promotion PR passes full exact-head CI and merges.
 - Scope: [ENG-031 Ready contract](../validation/ENG-031-READY-CONTRACT.md). Upgrade `bevy_app` and `bevy_ecs` from locked 0.19.1 to stable 0.20.1 together, use Cargo-generated lockfile, preserve feature flags and headless semantics, group future Bevy-family Dependabot updates.
 - Ownership and direction: GUIYI engine platform runtime compatibility; user-requested parallel maintenance, not a new primary product sequence.
@@ -423,19 +423,22 @@ ENG-019 first passed docs-only Ready promotion PR #75 / CI run 358, then complet
 - ADR / stop conditions: no new ADR expected for the scoped proof. Stop and run separate change-control for a new stable engine Tool kind/public platform API, new Talos dependencies/features, changed generic transaction/audit authority, or any second project truth.
 - Rollback: remove only ENG-030 demo/fixture/operational adapters/tests/docs/evidence; leave ENG-014..023 semantic capabilities and GUIYI/Talos authority intact. Implementation starts from the new authorized main after this docs-only promotion PR passes full CI and merges; final implementation merge requires full clean-head CI and real-provider product evidence.
 
-## Proposed — Synced GitHub issue intake
+## Ready — Parallel P1 transaction safety
 
 ### ENG-018 Make undo and redo audited, permission-aware transaction operations
 
-- Type: Command
+- Type: Command / durable domain execution safety
 - Priority: P1
-- Status: Proposed
+- Status: Ready
 - GitHub: [#14](https://github.com/wjhuang88/guiyi/issues/14) — Open
-- Dependencies: ENG-008 and ENG-011.
-- Goal: expose undo and redo through the same permission, working-set, dry-run, transaction, persistence, and audit model as normal mutations.
-- Promotion gate: select and document the journal reversal policy, including dependent transactions and restart behavior.
+- Dependencies: ENG-008 and ENG-011 (Done).
+- Authorization: implementation starts only after this docs-only Ready promotion passes full exact-head CI and merges.
+- Primary owner: GUIYI engine platform / transaction and ProjectStorage authority. No Talos generic lifecycle or Editor-only mutation path.
+- Scope: [ENG-018 Ready contract](../validation/ENG-018-READY-CONTRACT.md). Versioned committed-journal replay, strict project-wide LIFO undo/redo; no selective/cascading undo; new authoritative mutation invalidates redo; unsupported historical entries are barriers. Explicit target and expected head, verified document snapshots/hashes/manifest mapping, permission/working-set/dry-run, new durable reversal audit and graph refresh. Fix restart transaction ID uniqueness and Workbench preview persistence in the shared boundary.
+- Acceptance: both persisted clients discover and execute the same authorized reversal Tools; permission/working-set/redaction, exact preview without writes, create/modify/delete/redo and restart, dependency/conflict/legacy barriers, stale/corrupt snapshot and failure-injection atomicity, full pinned locked CI and applicable ENG-030 fixture compatibility. Preserve operator proof requirement.
+- Non-goals: arbitrary historical edits, asset/build/autosave rollback, multiwriter, UI or save/schema migration. Remove public unaudited snapshot replacement; rollback retains durable audit and fails closed for unsupported metadata.
 
-
+## Proposed — Synced GitHub issue intake
 
 ### ENG-026 Enforce GitHub branch protection and Story/PR governance
 
