@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 
 use clap::Parser;
-use guiyi_engine_agent_host::{AgentHost, AgentSession};
+use guiyi_engine_agent_host::{transaction_was_applied, AgentHost, AgentSession};
 use guiyi_engine_agent_tools::ToolCatalog;
 use guiyi_engine_command::{
     register_builtin_document_commands, CommandExecutor, CommandRegistry, EngineState,
@@ -86,6 +86,11 @@ fn run(args: Args) -> Result<(), String> {
         QueryExecutor::new(queries),
         catalog,
     );
+    host.advance_transaction_sequence(
+        storage
+            .next_command_transaction_sequence()
+            .map_err(|error| error.to_string())?,
+    );
     let mut session = create_session(&args)?;
 
     let stdin = io::stdin();
@@ -96,7 +101,7 @@ fn run(args: Args) -> Result<(), String> {
             continue;
         }
         let result = execute_line(&mut host, &mut session, &line);
-        if !args.read_only && result.status == ToolResultStatus::Ok && result.transaction.is_some()
+        if !args.read_only && result.status == ToolResultStatus::Ok && transaction_was_applied(&result)
         {
             persist_project(
                 &storage,
