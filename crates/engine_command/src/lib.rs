@@ -175,6 +175,12 @@ impl CommandExecutor {
         }
     }
 
+    /// Advance the next command ID past existing persisted transaction IDs.
+    /// Never rewind an executor that has already allocated IDs.
+    pub fn advance_transaction_sequence(&mut self, next: u64) {
+        self.next_transaction = self.next_transaction.max(next);
+    }
+
     pub fn registry(&self) -> &CommandRegistry {
         &self.registry
     }
@@ -251,6 +257,10 @@ impl CommandExecutor {
                 return Err(CommandError::WorkingSetDenied(denied));
             }
         }
+        let next_transaction = self
+            .next_transaction
+            .checked_add(1)
+            .ok_or(CommandError::TransactionSequenceExhausted)?;
         let status = if request.dry_run {
             TransactionStatus::Previewed
         } else {
@@ -272,7 +282,7 @@ impl CommandExecutor {
             sequence: self.next_transaction,
             report: report.clone(),
         });
-        self.next_transaction += 1;
+        self.next_transaction = next_transaction;
         Ok(report)
     }
 }
@@ -323,6 +333,8 @@ pub enum CommandError {
     WorkingSetDenied(Vec<DocumentId>),
     #[error("invalid command input: {0}")]
     InvalidInput(String),
+    #[error("command transaction sequence exhausted")]
+    TransactionSequenceExhausted,
     #[error("command validation failed")]
     ValidationFailed(DiagnosticBag),
     #[error("schema definition invalid: {0}")]
