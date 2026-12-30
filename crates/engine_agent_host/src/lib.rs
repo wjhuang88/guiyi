@@ -154,6 +154,11 @@ impl AgentHost {
         }
     }
 
+    /// Seed command IDs from recovered project storage before executing Tools.
+    pub fn advance_transaction_sequence(&mut self, next: u64) {
+        self.command_executor.advance_transaction_sequence(next);
+    }
+
     pub fn catalog(&self) -> &ToolCatalog {
         &self.catalog
     }
