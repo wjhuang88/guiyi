@@ -7,7 +7,7 @@
 //! [`AgentTool`] instances and delegates execution back to [`AgentHost`].
 
 use async_trait::async_trait;
-use guiyi_engine_agent_host::{AgentHost, AgentSession};
+use guiyi_engine_agent_host::{transaction_was_applied, AgentHost, AgentSession};
 use guiyi_engine_agent_tools::{ToolDescriptor, ToolKind};
 use guiyi_engine_command::EngineState;
 use guiyi_engine_content::{
@@ -63,6 +63,7 @@ impl GuiyiExecutionContext {
 /// `ProjectTransaction` authority; it does not replace GUIYI transaction rules.
 pub struct ProjectStoragePersistence {
     storage: ProjectStorage,
+    next_transaction_sequence: u64,
     manifest: ProjectManifest,
     paths: BTreeMap<DocumentId, ProjectPath>,
 }
@@ -71,6 +72,7 @@ impl ProjectStoragePersistence {
     /// Load a project through the existing sandboxed storage boundary.
     pub fn open(root: impl AsRef<Path>) -> Result<(Self, EngineState), TalosIntegrationError> {
         let storage = ProjectStorage::open(root)?;
+        let next_transaction_sequence = storage.next_command_transaction_sequence()?;
         let manifest_path = ProjectPath::new("engine-project.json")?;
         let manifest: ProjectManifest = storage.load_json(&manifest_path)?;
         let mut documents = DocumentStore::default();
@@ -83,6 +85,7 @@ impl ProjectStoragePersistence {
         Ok((
             Self {
                 storage,
+                next_transaction_sequence,
                 manifest,
                 paths,
             },
@@ -194,10 +197,13 @@ impl GuiyiTalosAdapter {
     }
 
     fn from_parts(
-        host: AgentHost,
+        mut host: AgentHost,
         context: GuiyiExecutionContext,
         persistence: Option<ProjectStoragePersistence>,
     ) -> Self {
+        if let Some(persistence) = &persistence {
+            host.advance_transaction_sequence(persistence.next_transaction_sequence);
+        }
         let descriptors = host.catalog().list().cloned().collect::<Vec<_>>();
         let mut compatibility_session = AgentSession::new(
             context.session_id,
@@ -386,7 +392,7 @@ impl AgentTool for GuiyiAgentTool {
         let should_persist = self.descriptor.kind == ToolKind::Command
             && !dry_run
             && result.status == ToolResultStatus::Ok
-            && result.transaction.is_some();
+            && transaction_was_applied(&result);
         if should_persist {
             let persistence_result = {
                 let SharedExecution {

@@ -362,6 +362,37 @@ impl ProjectStorage {
             .collect()
     }
 
+    /// Return a sequence above every existing command transaction directory.
+    /// Includes rolled-back and incomplete preparations, so their IDs are never reused.
+    /// The caller must retain the existing single-writer project contract.
+    pub fn next_command_transaction_sequence(&self) -> Result<u64, ContentError> {
+        let root = self.physical_path(&project_path(TRANSACTIONS_ROOT)?);
+        let entries = fs::read_dir(root)
+            .map_err(|error| self.storage_error("scan_command_sequence", None, error))?;
+        let mut maximum = 0;
+        for entry in entries {
+            let entry =
+                entry.map_err(|error| self.storage_error("scan_command_sequence", None, error))?;
+            let name = entry.file_name();
+            if let Some(sequence) = name
+                .to_str()
+                .and_then(|value| value.strip_prefix("tx-"))
+                .and_then(|value| value.parse::<u64>().ok())
+            {
+                maximum = maximum.max(sequence);
+            }
+        }
+        maximum.checked_add(1).ok_or_else(|| {
+            ProjectStorageError::operation(
+                PROJECT_STORAGE_PLAN_INVALID,
+                "scan_command_sequence",
+                None,
+                "command transaction sequence exhausted",
+            )
+            .into()
+        })
+    }
+
     fn commit_inner(
         &self,
         transaction: ProjectTransaction,
@@ -855,6 +886,22 @@ mod tests {
                 &json!({"documents": ["content/a.json"]}),
             )
             .unwrap();
+    }
+
+    #[test]
+    fn command_sequence_survives_restart_and_reserved_directories() {
+        let root = temporary_directory("command-sequence");
+        let storage = ProjectStorage::create(&root).unwrap();
+        assert_eq!(storage.next_command_transaction_sequence().unwrap(), 1);
+        let mut tx = transaction("command");
+        tx.transaction_id = TransactionId::from_static("tx-00000009");
+        storage.commit(tx).unwrap();
+        storage
+            .create_dir_all(&logical(".agent-sessions/transactions/tx-00000012"))
+            .unwrap();
+        let reopened = ProjectStorage::open(&root).unwrap();
+        assert_eq!(reopened.next_command_transaction_sequence().unwrap(), 13);
+        fs::remove_dir_all(root).unwrap();
     }
 
     fn assert_old_state(storage: &ProjectStorage) {

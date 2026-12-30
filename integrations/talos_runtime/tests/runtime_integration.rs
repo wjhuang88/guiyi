@@ -344,6 +344,54 @@ async fn dry_run_then_apply_persists_transaction_and_audit() {
 }
 
 #[tokio::test]
+async fn reopened_persisted_adapters_allocate_distinct_transaction_ids() {
+    let root = temporary_project("restart");
+    let mut ids = Vec::new();
+    for (session, document) in [
+        ("session.talos.first", "doc.first"),
+        ("session.talos.second", "doc.second"),
+    ] {
+        let (persistence, state) = ProjectStoragePersistence::open(&root).unwrap();
+        let adapter = GuiyiTalosAdapter::with_persistence(
+            host(state),
+            GuiyiExecutionContext::new(
+                AgentSessionId::from_static(session),
+                PermissionSet::content_author(),
+            ),
+            persistence,
+        );
+        let provider = Arc::new(ScriptedProvider::new([
+            ProviderStep::Tool {
+                id: "apply",
+                name: "document.create",
+                input: json!({
+                    "input": {
+                        "id": document,
+                        "type_id": "example.document",
+                        "display_name": document
+                    },
+                    "dry_run": false
+                }),
+            },
+            ProviderStep::Text("done"),
+        ]));
+        let results = run_runtime(&adapter, provider).await;
+        let applied = parsed_result(results.get("apply").unwrap());
+        assert_eq!(applied["status"], "ok");
+        assert_eq!(applied["transaction"]["status"], "applied");
+        ids.push(applied["transaction"]["transaction_id"].clone());
+    }
+    let storage = ProjectStorage::open(&root).unwrap();
+    let audit = storage.audit_records().unwrap();
+    assert_eq!(audit.len(), 2);
+    assert_ne!(ids[0], ids[1]);
+    for (record, id) in audit.iter().zip(ids) {
+        assert_eq!(id, record.transaction_id.as_str());
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[tokio::test]
 async fn guiyi_security_rejects_talos_admitted_calls_and_runtime_continues() {
     let adapter = GuiyiTalosAdapter::new(
         host(EngineState::default()),
